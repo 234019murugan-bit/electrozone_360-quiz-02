@@ -1,1 +1,75 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrozone 360 Quiz 02</title>
+<style>
+body{background:#071426;color:white;font-family:Arial;padding:20px;text-align:center}
+.box{max-width:600px;margin:30px auto;background:#10243d;padding:25px;border-radius:18px}
+h1{color:#37d9ff}
+button{display:block;width:100%;padding:14px;margin:10px 0;border:0;border-radius:10px;background:#1b4262;color:white;font-size:16px}
+button:hover{background:#087da0}
+#next{background:#37d9ff;color:#071426;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>⚡ ELECTROZONE_360</h1>
+<h2>QUIZ 02</h2>
+<p>Test your electronics knowledge!</p>
+<p id="count">Question 1 / 10</p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<button id="next" onclick="next()">NEXT</button>
+<p id="result"></p>
+<a href="https://www.instagram.com/electrozone_360/" style="color:#37d9ff">Follow @Electrozone_360</a>
+</div>
+<script>
+const data=[
+["What is the main function of a diode?",["Store charge","Allow current mainly in one direction","Generate sound","Increase voltage"],1],
+["A transformer works mainly on which principle?",["Electromagnetic induction","Friction","Chemical reaction","Heating"],0],
+["Which BJT terminal controls current?",["Emitter","Collector","Base","Case"],2],
+["What does a capacitor do in a DC circuit?",["Stores charge","Generates AC","Produces light","Increases frequency"],0],
+["An LED normally emits light when it is?",["Reverse biased","Forward biased","Disconnected","Short circuited"],1],
+["Electronics mainly deals with?",["Signal and current control","Only power transmission","Only mechanical energy","Only lighting"],0],
+["An ultrasonic sensor measures distance using?",["Light","Echo time","Temperature","Resistance"],1],
+["Fingerprint sensors identify a person using?",["Voice","Finger ridge patterns","Body weight","Temperature"],1],
+["Which mobile component performs calculations?",["Speaker","Processor","Camera lens","Battery"],1],
+["Which charger stage converts output into DC?",["Rectifier and filter","Plastic case","Input plug","Indicator LED"],0]
+];
+let i=0,score=0,answered=false;
+function show(){
+answered=false;
+document.getElementById("count").innerText=`Question ${i+1} / 10`;
+document.getElementById("question").innerText=data[i][0];
+document.getElementById("options").innerHTML="";
+data[i][1].forEach((v,n)=>{
+let b=document.createElement("button");
+b.innerText=String.fromCharCode(65+n)+". "+v;
+b.onclick=()=>{
+if(answered)return;
+answered=true;
+if(n===data[i][2]){score++;b.style.background="#16845e"}
+else{b.style.background="#a33";document.getElementById("options").children[data[i][2]].style.background="#16845e"}
+};
+document.getElementById("options").appendChild(b);
+});
+document.getElementById("next").innerText=i===9?"SUBMIT":"NEXT";
+}
+function next(){
+if(!answered){alert("Choose an answer first!");return}
+if(i<9){i++;show()}
+else{
+document.getElementById("question").innerText="Quiz Completed!";
+document.getElementById("count").innerText="YOUR SCORE";
+document.getElementById("options").innerHTML="";
+document.getElementById("result").innerText=score+" / 10 Marks";
+document.getElementById("next").style.display="none";
+}
+}
+show();
+</script>
+</body>
+</html>
+
